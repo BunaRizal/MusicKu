@@ -1,0 +1,8 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# Isi asli playlist pribadi (tidak terenkripsi). JANGAN di-commit. Yang di-commit hanya data/playlist.enc.json.
+data/playlist.json
+data/*.private.json

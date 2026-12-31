@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Penanda sementara: kotak hijau limau dengan headphone. Ganti dengan logo MusicKu yang sebenarnya. -->
+  <rect width="64" height="64" rx="16" fill="#a9f05f"/>
+  <path fill="#0b0a10" d="M32 14a18 18 0 0 0-18 18v10a6 6 0 0 0 6 6h3V35h-7v-3a16 16 0 0 1 32 0v3h-7v13h3a6 6 0 0 0 6-6V32A18 18 0 0 0 32 14z" transform="translate(0 -1)"/>
+</svg>

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MusicKu: cari dan putar musik tanpa iklan</title>
+  <meta name="description" content="MusicKu memutar musik bebas iklan, playlist pribadi, dan berkas musik dari perangkat Anda dalam satu antrean, lengkap dengan lirik.">
+  <meta name="theme-color" content="#0b0a10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MusicKu">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Ikon dibuat sebagai bentuk terisi tebal, bukan garis tipis, supaya terbaca di ukuran kecil. Tiap ikon sesuai fungsinya. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5.5 5h2.5v14H5.5zM19.5 5.8v12.4a.8.8 0 0 1-1.25.66L9.6 12.66a.8.8 0 0 1 0-1.32l8.65-6.2a.8.8 0 0 1 1.25.66z"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M16 5h2.5v14H16zM4.5 5.8v12.4a.8.8 0 0 0 1.25.66l8.65-6.2a.8.8 0 0 0 0-1.32l-8.65-6.2a.8.8 0 0 0-1.25.66z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 5.5h3.4c1.9 0 3.2.8 4.2 2.4l5.2 8.200c.4.6 1 .9 1.700.9H18V14.5l4 3.500-4 3.500V19h-.6c-1.900 0-3.200-.8-4.200-2.400L8 8.400c-.4-.6-1-.9-1.700-.9H3zM18 2.500 22 6l-4 3.500V7.500h-.6c-.7 0-1.300.3-1.700.9l-.7 1.100-1.700-2.600.5-.7c1-1.500 2.300-2.200 4-2.200H18zM3 16.500h3.300c.7 0 1.300-.3 1.700-.9l.7-1.100 1.700 2.600-.5.800c-1 1.500-2.300 2.200-4.100 2.200H3z"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 6.500h10V9l4-3.500-4-3.500v2.500H6A2.500 2.500 0 0 0 3.500 7v4H6V7a.5.5 0 0 1 1-.5zM17 17.500H7V15l-4 3.500L7 22v-2.500h11a2.500 2.500 0 0 0 2.500-2.500v-4H18v4a.5.5 0 0 1-1 .5z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3.500 9.500v5H7l5 4v-13l-5 4H3.500zM14.500 8.300a5 5 0 0 1 0 7.400l-1.400-1.500a3 3 0 0 0 0-4.400zM17.200 5.500a9 9 0 0 1 0 13l-1.400-1.500a7 7 0 0 0 0-10z"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.500 9.500v5H7l5 4v-13l-5 4H3.500zM14 9.600l1.400-1.400 2.100 2.100 2.100-2.100L21 9.600 18.900 11.700 21 13.800l-1.400 1.400-2.100-2.100-2.100 2.100-1.400-1.400 2.100-2.100z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M10.500 4h3v6.500H20v3h-6.500V20h-3v-6.500H4v-3h6.500z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.500 3.500H20.500v7h-2.500V7.300l-6.200 6.200-1.800-1.800 6.200-6.200h-3.200zM4 6.500h6V9H6.500v8.500H15V14h2.500v6H4z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.700 3.900 12 10.200l6.300-6.300 1.800 1.800-6.300 6.300 6.300 6.300-1.800 1.800-6.300-6.300-6.300 6.300-1.800-1.800 6.300-6.300-6.300-6.300z"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M4.200 8.700 6 6.900l6 6 6-6 1.800 1.800L12 16.500z"/></symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M4.200 15.300 6 17.100l6-6 6 6 1.800-1.800L12 7.500z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 3h6l1 1.500h4V7H4V4.500h4zM5.500 8.500h13l-1 12h-11z"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M3.500 5.500h13V8h-13zM3.500 10.800h13v2.500h-13zM3.500 16h8v2.500h-8zM17 13.500l4 1.200v-6.800L17 9z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.500 6.500a2 2 0 0 1 2-2h4.800l2.200 2.500h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.300"/><circle cx="12" cy="12" r="2.300"/><circle cx="12" cy="19" r="2.300"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.500 3a7.500 7.500 0 0 1 5.900 12.100l4.300 4.300-1.800 1.800-4.300-4.300A7.500 7.500 0 1 1 10.500 3zm0 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4h3v16H4zM9 4h3v16H9zM14.200 5.300l2.900-.8 4 14.900-2.900.8z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9v2H4zM17 6h3v2h-3zM15 3.500a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 16h3v2H4zM11 16h9v2h-9zM9 13.500a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 2.500h2v4.900l3.500 2.100-1 1.700L11 13z"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 5 5 12.100l1.800 1.800L11 9.600V19h2V9.600l4.200 4.300 1.800-1.800z"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 19 5 11.900l1.800-1.800 4.200 4.300V5h2v9.400l4.200-4.300 1.800 1.800z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2.800 3 10v11h6.500v-6.500h5V21H21V10z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 20.500s-8-4.800-8-10.800A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.700c0 6-8 10.800-8 10.800zm0-2.300s5.800-3.600 5.800-8.300A2.700 2.700 0 0 0 12 8.600 2.700 2.700 0 0 0 6.200 9.900c0 4.700 5.800 8.300 5.800 8.300z"/></symbol>
+      <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.500s-8-4.800-8-10.800A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.700c0 6-8 10.800-8 10.800z"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3.500 3.500 0 0 0-3.500 3.500v5a3.500 3.500 0 0 0 7 0v-5A3.500 3.500 0 0 0 12 3zM6 11h2a4 4 0 0 0 8 0h2a6 6 0 0 1-5 5.900V20h-2v-3.100A6 6 0 0 1 6 11z"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M11 5.800 7.800 9 6.400 7.600 12 2l5.600 5.600L16.200 9 13 5.800V15h-2zM4 17h2v2h12v-2h2v4H4z"/></symbol>
+      <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M8 6h10v10h-2V9.400L7.400 18 6 16.600 14.600 8H8z"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.500 4.500 8 12l7.500 7.500 1.800-1.800L11.600 12l5.700-5.700z"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.500 4.500 16 12l-7.500 7.500-1.800-1.800L12.400 12 6.700 6.300z"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1.500v-8H5v-1a7 7 0 0 1 14 0v1h-3.500v8H18a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M19 3v12.200a3.500 3.500 0 1 1-2-3.200V6.500l-6 1.500v9.200a3.500 3.500 0 1 1-2-3.200V5z"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4.500 4.500 0 0 1-.7-8.950A6 6 0 0 1 17.700 9.600 4.700 4.700 0 0 1 17.500 19z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 2.500h2v7.200l5.100-5.100 1.400 1.400-5.100 5.100h7.200v2h-7.200l5.100 5.100-1.400 1.400-5.100-5.100v7.200h-2v-7.200l-5.100 5.100-1.400-1.400 5.100-5.100H2.500v-2h7.200L4.600 6l1.400-1.400 5 5.100z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <div class="app" id="app" data-now="idle">
+    <header class="topbar">
+      <a class="brand" href="#/beranda" aria-label="MusicKu, ke beranda">
+        <span class="logo-mark"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-headphones"/></svg></span><span class="brand-name">Music<em>Ku</em></span>
+      </a>
+      <a class="icon-btn" href="#/pengaturan" data-view="pengaturan" aria-label="Pengaturan"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-settings"/></svg></a>
+    </header>
+
+    <!-- Layar lebar: sidebar -->
+    <nav class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#/beranda" aria-label="MusicKu, ke beranda">
+        <span class="logo-mark"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-headphones"/></svg></span><span class="brand-name">Music<em>Ku</em></span>
+      </a>
+      <p class="side-label" id="menu-label">MENU</p>
+      <ul class="side-nav" aria-labelledby="menu-label">
+        <li><a class="nav-link" href="#/beranda" data-view="beranda"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-home"/></svg><span>Beranda</span></a></li>
+        <li><a class="nav-link" href="#/cari" data-view="cari"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-search"/></svg><span>Cari</span></a></li>
+        <li><a class="nav-link" href="#/pustaka" data-view="pustaka"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-library"/></svg><span>Pustaka</span></a></li>
+      </ul>
+
+      <div class="side-label side-label-row">
+        <span id="coll-label">KOLEKSI ANDA</span>
+        <a class="icon-btn" id="side-new" href="#/pustaka" aria-label="Buat playlist baru"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-plus"/></svg></a>
+      </div>
+      <ul class="side-items" id="side-items" aria-labelledby="coll-label"></ul>
+
+      <div class="side-foot">
+        <div class="side-card" id="side-status"></div>
+        <a class="side-settings" href="#/pengaturan" data-view="pengaturan">
+          <span class="side-tile"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-settings"/></svg></span>
+          <span class="side-text"><span class="side-name">Pengaturan</span><span class="side-meta">API key dan cadangan</span></span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="content">
+      <div class="main-top">
+        <div class="history-nav">
+          <button class="round-btn" type="button" id="nav-back" aria-label="Kembali ke halaman sebelumnya"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-chevron-left"/></svg></button>
+          <button class="round-btn" type="button" id="nav-forward" aria-label="Maju ke halaman berikutnya"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <form class="top-search" id="top-search-form" role="search">
+          <label class="sr-only" for="top-search">Cari lagu atau artis</label>
+          <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-search"/></svg>
+          <input id="top-search" type="search" autocomplete="off" placeholder="Cari lagu atau artis…">
+        </form>
+        <button class="pill-btn" type="button" id="add-music"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-upload"/></svg><span>Tambah musik</span></button>
+      </div>
+
+      <main id="main" class="main">
+        <!-- Beranda -->
+        <section id="view-beranda" class="view" aria-labelledby="home-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SOUNDTRACK HARIANMU</p>
+              <h1 id="home-title" tabindex="-1"><span id="greet">Selamat pagi,</span> <span class="hl">temukan iramamu.</span></h1>
+              <p class="hero-sub">Putar lagu favorit, jelajahi suasana baru, dan ciptakan playlist versimu sendiri.</p>
+              <button class="btn-lime" type="button" id="hero-play"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-play"/></svg><span>Putar musik</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <span class="ring ring-1"></span><span class="ring ring-2"></span>
+              <span class="vinyl" id="hero-vinyl"><span class="vinyl-label"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-headphones"/></svg></span></span>
+              <span class="note note-a"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-note"/></svg></span><span class="note note-b"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-note"/></svg></span>
+              <span class="sound-badge" id="sound-badge"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="sound-text">SUARA AKTIF</span></span>
+            </div>
+          </div>
+
+          <section class="home-sec" aria-labelledby="mood-title">
+            <div class="sec-head">
+              <div><p class="eyebrow-sm">PILIHAN UNTUKMU</p><h2 id="mood-title">Suasana untuk didengar</h2></div>
+              <a class="see-all" href="#/cari"><span>Lihat semua</span><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-arrow-ne"/></svg></a>
+            </div>
+            <ul class="mood-grid">
+              <li><button class="mood-card mood-purple" type="button" data-q="chill vibes"><span class="mood-ico"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-cloud"/></svg></span><span class="mood-text"><span class="mood-name">Chill vibes</span><span class="mood-sub">Santai sejenak</span></span><svg class="icon mood-go" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-arrow-ne"/></svg></button></li>
+              <li><button class="mood-card mood-blue" type="button" data-q="focus music"><span class="mood-ico"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-target"/></svg></span><span class="mood-text"><span class="mood-name">Focus mode</span><span class="mood-sub">Temani produktivitas</span></span><svg class="icon mood-go" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-arrow-ne"/></svg></button></li>
+              <li><button class="mood-card mood-brown" type="button" data-q="electronic music"><span class="mood-ico"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-spark"/></svg></span><span class="mood-text"><span class="mood-name">Electronic</span><span class="mood-sub">Feel the rhythm</span></span><svg class="icon mood-go" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-arrow-ne"/></svg></button></li>
+              <li><button class="mood-card mood-pink" type="button" data-q="pop hits"><span class="mood-ico"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-note"/></svg></span><span class="mood-text"><span class="mood-name">Pop hits</span><span class="mood-sub">Sing along!</span></span><svg class="icon mood-go" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-arrow-ne"/></svg></button></li>
+            </ul>
+          </section>
+
+          <div id="home-extra"></div>
+        </section>
+
+      <!-- Playlist yang diimpor ke aplikasi ini -->
+      <section id="view-playlist" class="view" aria-labelledby="playlist-title" hidden>
+        <header class="view-head">
+          <p class="view-kicker" id="playlist-kicker">Koleksi pribadi</p>
+          <h1 id="playlist-title" tabindex="-1">Playlist</h1>
+          <p class="view-meta" id="playlist-meta"></p>
+          <div class="view-actions">
+            <button class="play-fab" type="button" id="play-all" disabled aria-label="Putar playlist" title="Putar playlist">
+              <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-play"/></svg>
+            </button>
+            <button class="icon-btn icon-lg" type="button" id="play-shuffle" disabled aria-label="Putar acak" title="Putar acak">
+              <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-shuffle"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="field">
+          <label for="search">Saring daftar ini</label>
+          <input id="search" type="search" autocomplete="off" placeholder="Ketik judul atau nama artis">
+        </div>
+        <div id="playlist-status" class="status" role="status" aria-live="polite"></div>
+        <div class="track-head" aria-hidden="true"><span>#</span><span>Judul</span><span class="th-dur"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-clock"/></svg></span></div>
+        <ol class="tracks" id="playlist-tracks" aria-label="Daftar lagu playlist"></ol>
+      </section>
+
+      <!-- Cari musik -->
+      <section id="view-cari" class="view" aria-labelledby="cari-title" hidden>
+        <header class="view-head">
+          <p class="view-kicker">Temukan lagu</p>
+          <h1 id="cari-title" tabindex="-1">Cari musik</h1>
+        </header>
+        <div class="tabs src-tabs" role="group" aria-label="Sumber pencarian">
+          <button class="tab src-tab" type="button" data-src="audius" aria-pressed="true">Bebas iklan</button>
+          <button class="tab src-tab" type="button" data-src="youtube" aria-pressed="false">Katalog lengkap</button>
+        </div>
+        <form class="search-form" id="search-form" role="search">
+          <div class="field">
+            <label for="cari-input">Judul lagu atau nama artis</label>
+            <div class="form-row">
+              <input id="cari-input" type="search" autocomplete="off" placeholder="Contoh: nama artis atau judul lagu" required>
+              <button class="btn btn-primary" type="submit">
+                <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-search"/></svg>
+                <span>Cari</span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <div id="cari-status" class="status" role="status" aria-live="polite"></div>
+        <div class="track-head" aria-hidden="true"><span>#</span><span>Judul</span><span class="th-dur"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-clock"/></svg></span></div>
+        <ol class="tracks" id="cari-tracks" aria-label="Hasil pencarian"></ol>
+        <div class="more-row" id="cari-more"></div>
+      </section>
+
+      <!-- Pustaka: playlist buatan sendiri, riwayat, impor -->
+      <section id="view-pustaka" class="view" aria-label="Pustaka" hidden>
+        <div id="pustaka-content"></div>
+      </section>
+
+      <!-- Berkas musik lokal -->
+      <section id="view-berkas" class="view" aria-labelledby="berkas-title" hidden>
+        <header class="view-head">
+          <p class="view-kicker">Tersimpan di browser ini</p>
+          <h1 id="berkas-title" tabindex="-1">Berkas saya</h1>
+          <p class="view-meta" id="berkas-meta"></p>
+          <div class="view-actions">
+            <button class="btn btn-primary" type="button" id="pick-files">
+              <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-plus"/></svg>
+              <span>Pilih berkas musik</span>
+            </button>
+            <button class="btn" type="button" id="play-local" disabled>
+              <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-play"/></svg>
+              <span>Putar semua berkas</span>
+            </button>
+          </div>
+          <input id="file-input" type="file" accept="audio/*" multiple hidden>
+        </header>
+        <div id="berkas-status" class="status" role="status" aria-live="polite"></div>
+        <div class="track-head" aria-hidden="true"><span>#</span><span>Judul</span><span class="th-dur"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-clock"/></svg></span></div>
+        <ol class="tracks" id="local-tracks" aria-label="Daftar berkas musik"></ol>
+        <div class="drop-hint" id="drop-hint" aria-hidden="true">Lepaskan berkas musik di sini</div>
+      </section>
+
+      <!-- Lagu disukai -->
+      <section id="view-disukai" class="view" aria-labelledby="disukai-title" hidden>
+        <header class="view-head">
+          <p class="view-kicker">Koleksi Anda</p>
+          <h1 id="disukai-title" tabindex="-1">Lagu Disukai</h1>
+          <p class="view-meta" id="disukai-meta"></p>
+          <div class="view-actions">
+            <button class="play-fab" type="button" id="play-fav" disabled aria-label="Putar lagu disukai" title="Putar lagu disukai"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-play"/></svg></button>
+            <button class="icon-btn icon-lg" type="button" id="shuffle-fav" disabled aria-label="Putar acak" title="Putar acak"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-shuffle"/></svg></button>
+          </div>
+        </header>
+        <div id="disukai-status" class="status" role="status" aria-live="polite"></div>
+        <div class="track-head" aria-hidden="true"><span>#</span><span>Judul</span><span class="th-dur"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-clock"/></svg></span></div>
+        <ol class="tracks" id="fav-tracks" aria-label="Lagu disukai"></ol>
+      </section>
+
+      <!-- Pengaturan -->
+      <section id="view-pengaturan" class="view" aria-labelledby="pengaturan-title" hidden>
+        <header class="view-head">
+          <h1 id="pengaturan-title" tabindex="-1">Pengaturan</h1>
+        </header>
+
+        <div class="settings">
+          <section class="setting" id="private-section" aria-labelledby="private-title" hidden>
+            <h2 id="private-title">Playlist pribadi</h2>
+            <div id="private-box"></div>
+          </section>
+
+          <section class="setting" aria-labelledby="install-title">
+            <h2 id="install-title">Pasang aplikasi</h2>
+            <div id="install-box"></div>
+          </section>
+
+          <section class="setting" aria-labelledby="data-title">
+            <h2 id="data-title">Cadangan</h2>
+            <p>Simpan playlist, lagu disukai, dan riwayat ke berkas, atau pulihkan dari berkas.</p>
+            <div class="form-row form-row-actions">
+              <button class="btn" type="button" id="export-lib"><span>Simpan ke berkas</span></button>
+              <button class="btn" type="button" id="import-lib"><span>Pulihkan dari berkas</span></button>
+              <input id="import-lib-input" type="file" accept="application/json,.json" hidden>
+            </div>
+            <p class="setting-status" id="data-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <details class="setting adv">
+            <summary>Lanjutan</summary>
+            <div class="adv-body">
+              <h2 id="key-title">Katalog lengkap</h2>
+              <p>Tempel kunci untuk membuka pencarian katalog lengkap dan impor playlist. Cara membuatnya ada di README.</p>
+              <form class="key-form" id="key-form">
+                <label for="key-input">Kunci</label>
+                <div class="form-row">
+                  <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Tempel kunci di sini">
+                  <button class="btn btn-primary" type="submit"><span>Simpan</span></button>
+                </div>
+                <div class="form-row form-row-actions">
+                  <button class="btn" type="button" id="key-test"><span>Uji</span></button>
+                  <button class="btn btn-quiet" type="button" id="key-clear"><span>Hapus</span></button>
+                </div>
+              </form>
+              <p class="setting-status" id="key-status" role="status" aria-live="polite"></p>
+            </div>
+          </details>
+
+          <p class="about">Musik bebas iklan dari Audius. Lagu di katalog lengkap dan playlist pribadi diputar lewat pemutar YouTube dan tunduk pada <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Ketentuan Layanan YouTube</a>. Lirik dari LRCLIB.</p>
+        </div>
+      </section>
+      </main>
+    </div>
+
+    <aside class="player" id="player" aria-label="Pemutar musik" data-mode="idle" data-playing="false" data-tab="queue">
+      <div class="ambient" aria-hidden="true"><div class="ambient-layer" id="ambient-a"></div><div class="ambient-layer" id="ambient-b"></div></div>
+      <div class="player-head">
+        <h2 class="player-title">Sedang diputar</h2>
+        <button class="icon-btn player-close" type="button" id="player-close" aria-label="Tutup pemutar"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-chevron-down"/></svg></button>
+      </div>
+
+      <div class="stage">
+        <div class="stage-layer stage-yt" id="stage-yt"><div id="yt-slot"></div></div>
+        <div class="stage-layer stage-disc" id="stage-disc"><div class="disc" aria-hidden="true"></div></div>
+        <img class="stage-layer stage-art" id="stage-art" alt="" hidden>
+      </div>
+
+      <div class="np-text" id="np-text">
+        <p class="np-title" id="np-title">Belum ada lagu dipilih</p>
+        <p class="np-artist" id="np-artist">Pilih lagu dari daftar, atau tekan Putar musik.</p>
+      </div>
+
+      <div class="np-status" id="np-status" role="status" aria-live="polite"></div>
+
+      <div class="tabs" role="tablist" aria-label="Isi panel pemutar">
+        <button class="tab" type="button" role="tab" id="tab-queue" aria-selected="true" aria-controls="panel-queue">Antrean <span id="queue-count"></span></button>
+        <button class="tab" type="button" role="tab" id="tab-lyrics" aria-selected="false" aria-controls="panel-lyrics" tabindex="-1">Lirik</button>
+      </div>
+
+      <section class="queue" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue">
+        <ol class="queue-list" id="queue-list"></ol>
+        <p class="queue-empty" id="queue-empty">Antrean kosong. Pilih titik tiga di samping lagu, lalu Tambah ke antrean.</p>
+      </section>
+
+      <section class="lyrics" id="panel-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" hidden>
+        <div class="lyrics-body" id="lyrics-body" tabindex="0" aria-label="Isi lirik"></div>
+        <div class="lyrics-foot" id="lyrics-foot"></div>
+      </section>
+    </aside>
+
+    <nav class="tabbar" aria-label="Navigasi bawah">
+      <ul class="tab-list">
+        <li><a class="nav-link" href="#/beranda" data-view="beranda"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-home"/></svg><span>Beranda</span></a></li>
+        <li><a class="nav-link" href="#/cari" data-view="cari"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-search"/></svg><span>Cari</span></a></li>
+        <li><a class="nav-link" href="#/pustaka" data-view="pustaka"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-library"/></svg><span>Pustaka</span></a></li>
+        <li><a class="nav-link" href="#/berkas" data-view="berkas"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-folder"/></svg><span>Berkas</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="playerbar" id="playerbar" role="group" aria-label="Kontrol pemutar">
+      <div class="pb-now">
+        <button class="pb-open" type="button" id="minibar-open" aria-expanded="false" aria-controls="player">
+          <span class="pb-thumb" id="pb-thumb" aria-hidden="true"></span>
+          <span class="pb-text">
+            <span class="pb-title" id="mini-title">Belum ada lagu dipilih</span>
+            <span class="pb-artist" id="mini-artist">Ketuk untuk membuka pemutar</span>
+          </span>
+        </button>
+        <button class="icon-btn like-btn" type="button" id="btn-like" aria-pressed="false" aria-label="Sukai lagu" disabled><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-heart"/></svg></button>
+      </div>
+
+      <div class="pb-center">
+        <div class="transport">
+          <button class="icon-btn toggle" type="button" id="btn-shuffle" aria-pressed="false" aria-label="Acak urutan lagu">
+            <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-shuffle"/></svg>
+          </button>
+          <button class="icon-btn" type="button" id="btn-prev" aria-label="Lagu sebelumnya" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-prev"/></svg>
+          </button>
+          <button class="play-btn" type="button" id="btn-play" aria-label="Putar" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-play"/></svg>
+          </button>
+          <button class="icon-btn" type="button" id="btn-next" aria-label="Lagu berikutnya" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-next"/></svg>
+          </button>
+          <button class="icon-btn toggle repeat" type="button" id="btn-repeat" aria-pressed="false" aria-label="Ulangi: mati">
+            <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-repeat"/></svg>
+            <span class="repeat-one" aria-hidden="true">1</span>
+          </button>
+        </div>
+        <div class="seek">
+          <span class="time" id="time-now">0:00</span>
+          <label class="sr-only" for="seek">Posisi lagu</label>
+          <input id="seek" type="range" min="0" max="0" step="1" value="0" disabled>
+          <span class="time" id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="pb-right">
+        <button class="icon-btn toggle" type="button" id="btn-lyrics" aria-pressed="false" aria-label="Tampilkan lirik" disabled><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-mic"/></svg></button>
+        <button class="icon-btn toggle" type="button" id="btn-queue" aria-pressed="false" aria-label="Tampilkan antrean" disabled><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-list"/></svg></button>
+        <div class="volume">
+          <button class="icon-btn" type="button" id="btn-mute" aria-label="Bisukan suara" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#i-volume"/></svg>
+          </button>
+          <label class="sr-only" for="volume">Volume</label>
+          <input id="volume" type="range" min="0" max="100" step="1" value="80">
+        </div>
+      </div>
+
+      <div class="pb-progress" aria-hidden="true"><span id="pb-progress-fill"></span></div>
+    </div>
+  </div>
+
+  <dialog class="sheet" id="menu-dialog" aria-labelledby="menu-title">
+    <div class="sheet-box" id="menu-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

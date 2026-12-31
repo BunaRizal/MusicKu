@@ -1,0 +1,16 @@
+{
+  "name": "musicku",
+  "version": "1.0.0",
+  "description": "MusicKu: aplikasi web untuk memutar playlist YouTube Music dan berkas musik lokal dalam satu antrean.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "sync:playlist": "node scripts/sync-playlist.mjs",
+    "check": "node --check js/app.js && node --check js/api.js && node --check js/library.js && node --check js/lyrics.js && node --check js/audius.js && node --check js/vault.js && node --check sw.js && node --check scripts/serve.mjs && node --check scripts/sync-playlist.mjs && node --check scripts/lock-playlist.mjs",
+    "lock:playlist": "node scripts/lock-playlist.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
